@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10152b">
+  <title>Henrinpelit</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Arial, sans-serif;
+      background: #10152b;
+      color: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+
+    header {
+      padding: 2rem 1rem;
+      background: #633cff;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 8vw, 2.75rem);
+    }
+
+    header p {
+      margin: 0.75rem 0 0;
+    }
+
+    main {
+      width: min(100% - 2rem, 600px);
+      margin: 0 auto;
+      padding: 1.5rem 0 3rem;
+    }
+
+    .game {
+      margin: 1.5rem auto;
+      padding: clamp(1.25rem, 5vw, 2rem);
+      border: 1px solid #39466d;
+      border-radius: 1rem;
+      background: #202b4b;
+    }
+
+    .game h2 {
+      margin-top: 0;
+    }
+
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: end;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    label {
+      display: grid;
+      gap: 0.4rem;
+      text-align: left;
+      font-weight: bold;
+    }
+
+    input,
+    button {
+      min-height: 48px;
+      border: 2px solid transparent;
+      border-radius: 0.625rem;
+      font: inherit;
+    }
+
+    input {
+      width: 140px;
+      padding: 0.6rem 0.75rem;
+      background: #fff;
+      color: #10152b;
+    }
+
+    button {
+      padding: 0.7rem 1.25rem;
+      background: #633cff;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #8065ff;
+    }
+
+    input:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #ffdc67;
+      outline-offset: 3px;
+    }
+
+    #result {
+      min-height: 1.5em;
+      margin-bottom: 0;
+      font-weight: bold;
+    }
+
+    @media (max-width: 420px) {
+      form {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      input,
+      button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      button {
+        transition: background-color 150ms ease;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎮 Henrinpelit</h1>
+    <p>Tervetuloa pelaamaan!</p>
+  </header>
+
+  <main>
+    <h2>Valitse peli</h2>
+
+    <section class="game" aria-labelledby="guess-title">
+      <h2 id="guess-title">🔢 Arvaa numero</h2>
+      <p>Arvaa salainen numero väliltä 1–10!</p>
+
+      <form id="guess-form">
+        <label for="guess">
+          Numerosi
+          <input
+            id="guess"
+            name="guess"
+            type="number"
+            min="1"
+            max="10"
+            step="1"
+            required
+            inputmode="numeric"
+          >
+        </label>
+        <button type="submit">Arvaa!</button>
+      </form>
+
+      <p id="result" role="status" aria-live="polite">Onnea peliin!</p>
+    </section>
+  </main>
+
+  <script>
+    let number = Math.floor(Math.random() * 10) + 1;
+
+    document.getElementById("guess-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const guess = Number(document.getElementById("guess").value);
+      const result = document.getElementById("result");
+
+      if (!Number.isInteger(guess) || guess < 1 || guess > 10) {
+        result.textContent = "Anna kokonaisluku väliltä 1–10!";
+        return;
+      }
+
+      if (guess === number) {
+        result.textContent = "🎉 Oikein! Voitit! Arvaa uusi numero.";
+        number = Math.floor(Math.random() * 10) + 1;
+      } else {
+        result.textContent = "❌ Väärin! Yritä uudelleen!";
+      }
+    });
+  </script>
+</body>
+</html>
